@@ -1,106 +1,93 @@
 
 # JUEGO DE LA SERPIENTE
 
-# MENU DE INICIO
-
 import random
 
-opcion_salir = 3
 
-opciones = int(input("Opciones:\n1. Jugar\n2. Ver Reglas\n3. Salir\nIngrese una opcion: "))
 
-while (opciones != opcion_salir):
-   
+def mostrar_menu():
+    print("\nOpciones:")
+    print("1. Jugar")
+    print("2. Ver reglas")
+    print("3. Salir")
+    return int(input("Ingrese una opcion: "))
 
-    if (opciones == 1):
-        print("Serpiente Moviendose")
-        
-        # OPCION JUGAR
-        
-        serpiente = 1
-        
-        puntaje = 0
-        
-        tecla_pausa = "p"
 
-        controles = input("Ingrese w, a, s, d, p: ")
-        
+def ver_reglas():
+    print("\nREGLAS DEL JUEGO:")
+    print("1. Mueve la serpiente usando w, a, s, d.")
+    print("2. Si la serpiente come comida, crece y aumenta el puntaje.")
+    print("3. Presiona 'p' para pausar el juego.")
 
-        while controles != tecla_pausa:
-            
-            if controles == "w":
-                print("SERPIENTE🐍 ↑")
-                
-                # SE GENERA COMIDA               
-                manzana = random.randint(1, 10)
 
-                if manzana == 10:
-                    serpiente = serpiente + 1
-                    puntaje = puntaje + 100
-                    print(" *CRECE*\nPUNTAJE: %s " % str(puntaje))
-                    
+def generar_comida():
+    return random.randint(1, 10)
+
+
+def mover_serpiente(direccion):
+    direcciones = {
+        "w": "↑",
+        "a": "←",
+        "s": "↓",
+        "d": "→"
+    }
+    print(f"SERPIENTE 🐍 {direcciones[direccion]}")
+
+
+def jugar():
+    serpiente = ["🟩"]  
+    puntaje = 0
+    tecla_pausa = "p"
+    controles_validos = ["w", "a", "s", "d", "p"]
+
+    print("\nJuego iniciado")
+    control = input("Ingrese w, a, s, d, p: ")
+
+    while control != tecla_pausa:
+
+        if control in controles_validos:
+
+            if control != "p":
+                mover_serpiente(control)
+                comida = generar_comida()
+
+                if comida == 10:
+                    serpiente.append("🟩")
+                    puntaje += 100
+                    print("*CRECE*")
                 else:
-                    print("*NO CRECE*\nPUNTAJE: %s " % str(puntaje))
-                    
-            elif controles == "a":
-                print("SERPIENTE🐍 ←")
-                
-                  # SE GENERA COMIDA
-                manzana = random.randint(1, 10)
+                    print("*NO CRECE*")
 
-                if manzana == 10:
-                    serpiente = serpiente + 1
-                    puntaje = puntaje + 100
-                    print(" *CRECE*\nPUNTAJE: %s " % str(puntaje))
-                    
-                else:
-                    print("*NO CRECE*\nPUNTAJE: %s " % str(puntaje))
-                    
-            elif controles == "s":
-                print("SERPIENTE🐍 ↓")
-                manzana = random.randint(1, 10)
+                print("PUNTAJE:", puntaje)
+                print("TAMAÑO SERPIENTE:", len(serpiente))
 
-                if manzana == 10:
-                    serpiente = serpiente + 1
-                    puntaje = puntaje + 100
-                    print(" *CRECE*\nPUNTAJE: %s " % str(puntaje))
-                    
-                else:
-                    print("*NO CRECE*\nPUNTAJE: %s " % str(puntaje))
-                    
-            elif controles == "d":
-                print("SERPIENTE🐍 →")
-                manzana = random.randint(1, 10)
+        else:
+            print("Opcion invalida")
 
-                if manzana == 10:
-                    serpiente = serpiente + 1
-                    puntaje = puntaje + 100
-                    print(" *CRECE*\nPUNTAJE: %s " % str(puntaje))
-                    
-                else:
-                    print("*NO CRECE*\nPUNTAJE: %s " % str(puntaje))
-                    
-            else:
-                print("Opción Invalida")
-            
-            controles = (input("Ingrese w, a, s, d, p: "))    
-                
-        print("Accedio al menu de pausa") 
-        
-    #OPCION VER REGLAS
-        
-    elif (opciones == 2):
-        
-        print(" 1. Mover una serpiente que crece para comer la comida que aparece en la pantalla, no chocar contra los bordes del tablero ni contra la propia cola de la serpiente. Si la serpiente come comida, crece en longitud y se genera una nueva comida en un lugar aleatorio. El juego termina cuando la serpiente choca. ")
-    
+        control = input("Ingrese w, a, s, d, p: ")
+
+    print("\nJuego en pausa. Volviendo al menu...")
+
+
+
+
+opcion = mostrar_menu()
+
+while opcion != 3:
+
+    if opcion == 1:
+        jugar()
+
+    elif opcion == 2:
+        ver_reglas()
+
     else:
-        print("Opcion Invalida")
-        
-    opciones = int(input("Ingrese una opcion:\n1. Jugar\n2. Ver Reglas\n3. Salir\nIngrese una opcion: ")) 
-       
-    #OPCION SALIR
-    
-print("Fin del juego")        
+        print("Opcion invalida")
+
+    opcion = mostrar_menu()
+
+print("Fin del juego")
+
         
 
           
